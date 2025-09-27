@@ -1,0 +1,41 @@
+# CloudCtl Configuration File
+
+# Default provider settings
+default:
+  provider: aws
+  region: us-east-1
+  output: table
+
+# Provider configurations
+providers:
+  aws:
+    # AWS credentials are loaded from environment or ~/.aws/credentials
+    default_region: us-east-1
+    regions:
+      - us-east-1
+      - us-west-2
+      - eu-west-1
+  
+  gcp:
+    # GCP credentials loaded from GOOGLE_APPLICATION_CREDENTIALS
+    default_region: us-central1
+    project_id: my-project
+  
+  azure:
+    # Azure credentials loaded from environment or Azure CLI
+    default_region: eastus
+    subscription_id: ""
+
+# Output formatting options
+output:
+  table:
+    max_width: 120
+  json:
+    pretty: true
+  yaml:
+    indent: 2
+
+# Caching settings
+cache:
+  enabled: true
+  ttl: 300  # 5 minutes
